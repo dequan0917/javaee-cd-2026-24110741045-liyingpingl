@@ -1,4 +1,4 @@
-# smoke.ps1 —— 部署后冒烟脚本：3 项断言，任一失败即报错退出
+# smoke.ps1 —— 部署后冒烟脚本：4 项断言（health-200 / db-up / anonymous-302 / student-403），任一失败即报错退出
 param(
     [string]$Base = "http://127.0.0.1:18080/score-management"
 )
@@ -37,4 +37,4 @@ try {
 }
 
 if ($fail -gt 0) { Write-Host "冒烟失败项：$fail" -ForegroundColor Red; exit 1 }
-Write-Host "全部通过（3/3）" -ForegroundColor Green
+Write-Host "全部通过（4/4）" -ForegroundColor Green
